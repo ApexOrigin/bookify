@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Bookify</title>
+  </head>
+  <body>
+    <h1>Book a Service</h1>
+
+    <form method="POST">
+      {% csrf_token %} {% if error %}
+      <p style="color: red">{{ error }}</p>
+      {% endif %} {% if success %}
+      <p style="color: green">{{ success }}</p>
+      {% endif %}
+
+      <!-- USER -->
+      <label>User:</label>
+      <select name="user" required>
+        <option value="">Select user</option>
+        {% for u in users %}
+        <option value="{{ u.id }}">{{ u.username }} (ID: {{ u.id }})</option>
+        {% endfor %}
+      </select>
+
+      <br /><br />
+
+      <!-- SERVICE -->
+      <label>Service:</label>
+      <select name="service" required>
+        <option value="">Select service</option>
+        {% for s in services %}
+        <option value="{{ s.id }}">{{ s.name }} (ID: {{ s.id }})</option>
+        {% endfor %}
+      </select>
+
+      <br /><br />
+
+      <!-- TIME -->
+      <label>Time:</label>
+      <input type="datetime-local" name="time" required />
+
+      <br /><br />
+
+      <button type="submit">Book</button>
+    </form>
+  </body>
+</html>
